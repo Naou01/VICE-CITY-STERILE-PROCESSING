@@ -51,19 +51,25 @@ function renderMissions(){let today=new Date().toLocaleDateString();let todayHis
 function renderReports(){let total=state.answered,acc=total?Math.round(state.correct/total*100):0,by={};state.history.forEach(h=>{let b=by[h.chapter]||(by[h.chapter]={n:0,c:0});b.n++;if(h.correct)b.c++});$('reportContent').innerHTML=`<h3>OVERALL PERFORMANCE</h3><p>${state.correct} correct out of ${total} answered · ${acc}% accuracy</p><p>${state.xp} XP · ${state.points} available Reward Points</p><h3>CHAPTER PERFORMANCE</h3>${Object.entries(by).sort((a,b)=>a[0]-b[0]).map(([ch,v])=>`<p>Chapter ${ch}: ${v.c}/${v.n} · ${Math.round(v.c/v.n*100)}%</p>`).join('')||'<p>No chapter data yet. Complete a study session to build your report.</p>'}<h3>STUDY ACTIVITY</h3><p>Sessions completed: ${state.missionsDone.length}</p><p>Questions in available bank: ${Q.length}</p>`}
 
 /* RANDOM MOTIVATIONAL SIGNATURE LETTER */
-function showSignature(){
-    const signaturePool = Array.isArray(MSG.signatures)
+function showSignature() {
+    const pool = Array.isArray(MSG.signatures)
         ? MSG.signatures.filter(m => typeof m === 'string' && m.trim())
         : [];
 
-    if (!signaturePool.length) {
-        alert('No signature messages found. Please check messages.json.');
+    alert(
+        "SIGNATURE DEBUG\n\n" +
+        "Messages loaded: " + pool.length + "\n" +
+        "Expected: 21\n\n" +
+        "First message: " + (pool[0] || "NOT FOUND")
+    );
+
+    if (!pool.length) {
+        alert("The signatures array was not loaded from messages.json.");
         return;
     }
 
     let previous = sessionStorage.getItem('lastSignatureIndex');
-
-    let available = signaturePool.map((_, i) => i);
+    let available = pool.map((_, i) => i);
 
     if (available.length > 1 && previous !== null) {
         available = available.filter(i => i !== Number(previous));
@@ -75,7 +81,6 @@ function showSignature(){
 
     sessionStorage.setItem('lastSignatureIndex', selectedIndex);
 
-    lastSurprise = signaturePool[selectedIndex];
-
+    lastSurprise = pool[selectedIndex];
     openSurprise();
 }
