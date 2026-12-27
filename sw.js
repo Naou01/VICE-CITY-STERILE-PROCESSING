@@ -1,4 +1,4 @@
-const CACHE='vice-city-spd-flat-layout-v14';
+const CACHE='vice-city-spd-flat-layout-v15';
 const BASE=new URL('./',self.registration.scope);
 
 const FILES=[
