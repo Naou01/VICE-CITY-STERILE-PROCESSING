@@ -8,6 +8,42 @@
 <section id="missions" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small>KEEP YOUR MOMENTUM</small><h2>MISSIONS & ACHIEVEMENTS</h2></div></div><div id="missionContent" class="card"></div></section>
 <section id="reports" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small>YOUR PROGRESS</small><h2>STUDY REPORTS</h2></div></div><div id="reportContent" class="card"></div></section>
 <section id="custom" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small>LOCAL ONLY</small><h2>DAVID'S CUSTOM ITEMS</h2></div></div><div class="card"><h3>Add a custom reward</h3><input id="crname" placeholder="Reward name"><input id="crdesc" placeholder="Description"><input id="crprice" type="number" min="1" placeholder="Point price"><button class="primary" onclick="addCustom('reward')">ADD REWARD</button><hr><h3>Add a custom penalty</h3><input id="cpname" placeholder="Penalty name"><input id="cpdesc" placeholder="Description"><button class="primary" onclick="addCustom('penalty')">ADD PENALTY</button><div id="customList"></div><hr><h3>Dani's messages</h3><p class="muted">Original messages from Dani are protected. David can add, edit, or delete his own messages.</p><input id="cmtext" placeholder="Add your own motivational message"><button class="primary" onclick="addCustomMessage()">ADD MESSAGE</button><div id="customMessages"></div></div></section>
-<section id="about" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><h2>ABOUT & BACKUP</h2></div><div class="card"><h3>THIS APP WAS MADE FOR DAVID SANTIAGO</h3><p>I made this app for you so that you can study during your free time at work or when you're not at home and you can't use your laptop.</p><p>You're an amazing, intelligent man. I hope this app will help you.</p><p>Te quiero. &lt;3<br>From Dani, your Linda.</p><p>© 2026 Danica Mea Ramirez. All Rights Reserved.</p><hr><button class="primary" onclick="backup()">EXPORT BACKUP</button> <label class="upload">RESTORE BACKUP<input type="file" accept="application/json" onchange="restore(event)"></label><p class="muted">Progress is stored on this device. Clearing site data or uninstalling may erase it. Export backups regularly. This app is a study aid, not an official certification exam.</p><button onclick="showSignature()">Read Dani's message</button></div></section>
+<section id="about" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><h2>ABOUT & BACKUP</h2></div><div class="card"><h3>THIS APP WAS MADE FOR DAVID SANTIAGO</h3><p>I made this especially for you.</p>
+
+    <p>
+        I know how much you juggle between work and studying, and I know how
+        difficult it can be to find the time to sit down, open your laptop,
+        and go through all your study materials.
+    </p>
+
+    <p>
+        So I wanted to create something that would make studying a little
+        easier for you. Something you could access on your phone, whether
+        you're taking a break at work, waiting for something, or simply away
+        from home.
+    </p>
+
+    <p>
+        I want you to have every opportunity to learn, improve, and achieve
+        what you've been working so hard for.
+    </p>
+
+    <p>
+        I believe in you. I want to see you succeed, and I'm looking forward
+        to the day I get to see that beautiful smile and hear the good news.
+    </p>
+
+    <p>
+        Until then, consider this little game my way of cheering you on,
+        one question at a time.
+    </p>
+
+    <p>Te quiero. ❤️</p>
+
+    <p>
+        With love,<br>
+        Dani, your Linda.
+    </p>
+</div><p>© 2026 Danica Mea Ramirez. All Rights Reserved.</p><hr><button class="primary" onclick="backup()">EXPORT BACKUP</button> <label class="upload">RESTORE BACKUP<input type="file" accept="application/json" onchange="restore(event)"></label><p class="muted">Progress is stored on this device. Clearing site data or uninstalling may erase it. Export backups regularly. This app is a study aid, not an official certification exam.</p><button onclick="showSignature()">Read Dani's message</button></div></section>
 </main><nav class="bottom"><button onclick="show('home')">⌂<small>Home</small></button><button onclick="chooseMode()">✦<small>Study</small></button><button onclick="show('levels')">▦<small>Levels</small></button><button onclick="show('shop')">♡<small>Rewards</small></button><button onclick="show('penalties')">⚡<small>Penalties</small></button><button onclick="show('about')">ⓘ<small>More</small></button></nav>
 <div id="surprise" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><div class="modalbox letter-modal"><div class="letter-kicker">A LITTLE NOTE FROM DANI</div><h2 id="letterTitle">A letter for you</h2><p class="letter-prompt">Tap the buñuelo to crack it open!</p><button class="letter-scene bunuelo-scene" id="letterButton" type="button" onclick="revealSurprise()" aria-label="Tap the Colombian buñuelo to crack it open and reveal your letter"><span class="bunuelo-wrap"><span class="bunuelo-half bunuelo-left"><svg viewBox="0 0 180 130" role="img" aria-label="Golden Colombian buñuelo"><defs><radialGradient id="fried" cx="35%" cy="25%"><stop offset="0" stop-color="#ffe5a0"/><stop offset=".48" stop-color="#d99537"/><stop offset="1" stop-color="#8e4a19"/></radialGradient></defs><path d="M90 8 C116 2 143 19 154 43 C173 69 155 105 128 116 C104 131 65 122 42 111 C13 98 12 62 27 37 C41 13 65 8 90 8Z" fill="url(#fried)" stroke="#f4c477" stroke-width="4"/><path d="M44 36 Q65 17 85 29 M119 31 Q140 44 140 62 M42 83 Q60 103 81 101" fill="none" stroke="#ffe6a6" stroke-width="5" stroke-linecap="round" opacity=".55"/><circle cx="63" cy="57" r="5" fill="#8c4a1e" opacity=".35"/><circle cx="111" cy="78" r="7" fill="#8c4a1e" opacity=".3"/></svg></span><span class="bunuelo-half bunuelo-right"><svg viewBox="0 0 180 130" aria-hidden="true"><defs><radialGradient id="fried2" cx="35%" cy="25%"><stop offset="0" stop-color="#ffe5a0"/><stop offset=".48" stop-color="#d99537"/><stop offset="1" stop-color="#8e4a19"/></radialGradient></defs><path d="M90 8 C116 2 143 19 154 43 C173 69 155 105 128 116 C104 131 65 122 42 111 C13 98 12 62 27 37 C41 13 65 8 90 8Z" fill="url(#fried2)" stroke="#f4c477" stroke-width="4"/><path d="M44 36 Q65 17 85 29 M119 31 Q140 44 140 62 M42 83 Q60 103 81 101" fill="none" stroke="#ffe6a6" stroke-width="5" stroke-linecap="round" opacity=".55"/></svg></span><span class="bunuelo-crack"></span></span></button><article class="vintage-letter" id="vintageLetter" aria-live="polite"><div class="letter-rule">✦ &nbsp; WITH LOVE, FROM DANI &nbsp; ✦</div><div id="surpriseText" class="surpriseText"></div><div class="letter-signoff">Yours, Dani ♡</div></article><button class="primary letter-continue" onclick="closeSurprise()">CONTINUE</button></div></div><script src="app.js"></script></body></html>
