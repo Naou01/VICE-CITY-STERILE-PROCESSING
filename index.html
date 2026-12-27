@@ -1,49 +1,322 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#19082f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Vice City SPD"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png"><link rel="stylesheet" href="style.css"><title>VICE CITY: STERILE PROCESSING</title></head><body><header class="top"><div class="brand">VICE CITY <span>STERILE PROCESSING</span></div><div id="offline" class="pill">Checking…</div></header><main>
-<section id="home" class="screen active"><div class="welcome"><h1>STUDY SMART. LEVEL UP.</h1><p>David, your Sterile Processing mission starts here.</p><div class="stats"><div><b id="rank">ROOKIE</b><small>RANK</small></div><div><b id="xp">0</b><small>XP</small></div><div><b id="points">0</b><small>Reward points</small></div><div><b id="done">0</b><small>Answered</small></div><div><b id="accuracy">0%</b><small>Accuracy</small></div></div><button class="primary" onclick="chooseMode()">START STUDY SESSION</button></div><div class="notice"><b>Question bank:</b> This edition combines 256 available questions from the two supplied study PDFs. The bank includes multiple-choice, identification, and true/false items. Questions are organized across 20 progressive level groups without fabricated filler.</div><div class="gridlinks"><button onclick="show('levels')">20 Study Levels</button><button onclick="show('flashcards')">Flashcards</button><button onclick="show('reports')">Progress & Reports</button><button onclick="show('missions')">Missions & Badges</button><button onclick="show('shop')">Reward Shop</button><button onclick="show('penalties')">Penalty Box</button><button onclick="show('custom')">Custom Items & Messages</button><button onclick="show('about')">About & Backup</button></div></section>
-<section id="levels" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small>PROGRESSIVE TRAINING</small><h2>STUDY LEVELS</h2></div></div><p class="muted">All available source questions are distributed across 20 level groups. Replay any level at any time.</p><div id="levelList" class="catalog"></div></section>
-<section id="study" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small id="modeLabel">STUDY SESSION</small><h2 id="qcount">Question 1</h2></div><select id="lang" onchange="renderQuestion()"><option value="en">English</option><option value="es">Español</option><option value="bi">Bilingual</option></select></div><div class="progress"><i id="progress"></i></div><article class="card"><div class="tag" id="chapter"></div><h2 id="question"></h2><small id="sourceCitation" class="source-citation"></small><div id="options" class="options"></div><div id="feedback"></div><button id="next" class="primary hidden" onclick="nextQuestion()">NEXT QUESTION →</button></article></section>
-<section id="shop" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small>SANTIAGO'S</small><h2>REWARD SHOP</h2></div><b class="balance"><span id="shopPoints">0</span> pts</b></div><input id="rewardSearch" placeholder="Search rewards…" oninput="renderShop()"><div id="rewards" class="catalog"></div><h3>Redemption history</h3><div id="redemptionHistory"></div></section>
-<section id="penalties" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small>SANTIAGO'S</small><h2>PENALTY BOX</h2></div></div><button class="primary" onclick="drawPenalty()">RANDOM DRAW</button><div id="penaltyDraw" class="card hidden"></div><input id="penaltySearch" placeholder="Search penalties…" oninput="renderPenalties()"><div id="penaltyList" class="catalog"></div><h3>Penalty history</h3><div id="penaltyHistory"></div></section>
-<section id="flashcards" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small>RECALL & REVIEW</small><h2>FLASHCARDS</h2></div></div><p class="muted">Cards are generated from the available question bank. Read the question, reveal the answer, then mark your confidence.</p><div id="flashcard" class="card"></div></section>
-<section id="missions" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small>KEEP YOUR MOMENTUM</small><h2>MISSIONS & ACHIEVEMENTS</h2></div></div><div id="missionContent" class="card"></div></section>
-<section id="reports" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small>YOUR PROGRESS</small><h2>STUDY REPORTS</h2></div></div><div id="reportContent" class="card"></div></section>
-<section id="custom" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><div><small>LOCAL ONLY</small><h2>DAVID'S CUSTOM ITEMS</h2></div></div><div class="card"><h3>Add a custom reward</h3><input id="crname" placeholder="Reward name"><input id="crdesc" placeholder="Description"><input id="crprice" type="number" min="1" placeholder="Point price"><button class="primary" onclick="addCustom('reward')">ADD REWARD</button><hr><h3>Add a custom penalty</h3><input id="cpname" placeholder="Penalty name"><input id="cpdesc" placeholder="Description"><button class="primary" onclick="addCustom('penalty')">ADD PENALTY</button><div id="customList"></div><hr><h3>Dani's messages</h3><p class="muted">Original messages from Dani are protected. David can add, edit, or delete his own messages.</p><input id="cmtext" placeholder="Add your own motivational message"><button class="primary" onclick="addCustomMessage()">ADD MESSAGE</button><div id="customMessages"></div></div></section>
-<section id="about" class="screen"><div class="sectionhead"><button class="back" onclick="show('home')">←</button><h2>ABOUT & BACKUP</h2></div><div class="card"><h3>THIS APP WAS MADE FOR DAVID SANTIAGO</h3><p>I made this especially for you.</p>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#19082f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Vice City SPD">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<title>VICE CITY: STERILE PROCESSING</title>
+</head>
 
-    <p>
-        I know how much you juggle between work and studying, and I know how
-        difficult it can be to find the time to sit down, open your laptop,
-        and go through all your study materials.
-    </p>
+<body>
+<header class="top">
+    <div class="brand">VICE CITY <span>STERILE PROCESSING</span></div>
+    <div id="offline" class="pill">Checking…</div>
+</header>
 
-    <p>
-        So I wanted to create something that would make studying a little
-        easier for you. Something you could access on your phone, whether
-        you're taking a break at work, waiting for something, or simply away
-        from home.
-    </p>
+<main>
 
-    <p>
-        I want you to have every opportunity to learn, improve, and achieve
-        what you've been working so hard for.
-    </p>
+<section id="home" class="screen active">
+    <div class="welcome">
+        <h1>STUDY SMART. LEVEL UP.</h1>
+        <p>David, your Sterile Processing mission starts here.</p>
 
-    <p>
-        I believe in you. I want to see you succeed, and I'm looking forward
-        to the day I get to see that beautiful smile and hear the good news.
-    </p>
+        <div class="stats">
+            <div><b id="rank">ROOKIE</b><small>RANK</small></div>
+            <div><b id="xp">0</b><small>XP</small></div>
+            <div><b id="points">0</b><small>Reward points</small></div>
+            <div><b id="done">0</b><small>Answered</small></div>
+            <div><b id="accuracy">0%</b><small>Accuracy</small></div>
+        </div>
 
-    <p>
-        Until then, consider this little game my way of cheering you on,
-        one question at a time.
-    </p>
+        <button class="primary" onclick="chooseMode()">START STUDY SESSION</button>
+    </div>
 
-    <p>Te quiero. ❤️</p>
+    <div class="notice">
+        <b>Question bank:</b> This edition combines 256 available questions from the two supplied study PDFs. The bank includes multiple-choice, identification, and true/false items. Questions are organized across 20 progressive level groups without fabricated filler.
+    </div>
 
-    <p>
-        With love,<br>
-        Dani, your Linda.
-    </p>
-</div><p>© 2026 Danica Mea Ramirez. All Rights Reserved.</p><hr><button class="primary" onclick="backup()">EXPORT BACKUP</button> <label class="upload">RESTORE BACKUP<input type="file" accept="application/json" onchange="restore(event)"></label><p class="muted">Progress is stored on this device. Clearing site data or uninstalling may erase it. Export backups regularly. This app is a study aid, not an official certification exam.</p><button onclick="showSignature()">Read Dani's message</button></div></section>
-</main><nav class="bottom"><button onclick="show('home')">⌂<small>Home</small></button><button onclick="chooseMode()">✦<small>Study</small></button><button onclick="show('levels')">▦<small>Levels</small></button><button onclick="show('shop')">♡<small>Rewards</small></button><button onclick="show('penalties')">⚡<small>Penalties</small></button><button onclick="show('about')">ⓘ<small>More</small></button></nav>
-<div id="surprise" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="letterTitle"><div class="modalbox letter-modal"><div class="letter-kicker">A LITTLE NOTE FROM DANI</div><h2 id="letterTitle">A letter for you</h2><p class="letter-prompt">Tap the buñuelo to crack it open!</p><button class="letter-scene bunuelo-scene" id="letterButton" type="button" onclick="revealSurprise()" aria-label="Tap the Colombian buñuelo to crack it open and reveal your letter"><span class="bunuelo-wrap"><span class="bunuelo-half bunuelo-left"><svg viewBox="0 0 180 130" role="img" aria-label="Golden Colombian buñuelo"><defs><radialGradient id="fried" cx="35%" cy="25%"><stop offset="0" stop-color="#ffe5a0"/><stop offset=".48" stop-color="#d99537"/><stop offset="1" stop-color="#8e4a19"/></radialGradient></defs><path d="M90 8 C116 2 143 19 154 43 C173 69 155 105 128 116 C104 131 65 122 42 111 C13 98 12 62 27 37 C41 13 65 8 90 8Z" fill="url(#fried)" stroke="#f4c477" stroke-width="4"/><path d="M44 36 Q65 17 85 29 M119 31 Q140 44 140 62 M42 83 Q60 103 81 101" fill="none" stroke="#ffe6a6" stroke-width="5" stroke-linecap="round" opacity=".55"/><circle cx="63" cy="57" r="5" fill="#8c4a1e" opacity=".35"/><circle cx="111" cy="78" r="7" fill="#8c4a1e" opacity=".3"/></svg></span><span class="bunuelo-half bunuelo-right"><svg viewBox="0 0 180 130" aria-hidden="true"><defs><radialGradient id="fried2" cx="35%" cy="25%"><stop offset="0" stop-color="#ffe5a0"/><stop offset=".48" stop-color="#d99537"/><stop offset="1" stop-color="#8e4a19"/></radialGradient></defs><path d="M90 8 C116 2 143 19 154 43 C173 69 155 105 128 116 C104 131 65 122 42 111 C13 98 12 62 27 37 C41 13 65 8 90 8Z" fill="url(#fried2)" stroke="#f4c477" stroke-width="4"/><path d="M44 36 Q65 17 85 29 M119 31 Q140 44 140 62 M42 83 Q60 103 81 101" fill="none" stroke="#ffe6a6" stroke-width="5" stroke-linecap="round" opacity=".55"/></svg></span><span class="bunuelo-crack"></span></span></button><article class="vintage-letter" id="vintageLetter" aria-live="polite"><div class="letter-rule">✦ &nbsp; WITH LOVE, FROM DANI &nbsp; ✦</div><div id="surpriseText" class="surpriseText"></div><div class="letter-signoff">Yours, Dani ♡</div></article><button class="primary letter-continue" onclick="closeSurprise()">CONTINUE</button></div></div><script src="app.js"></script></body></html>
+    <div class="gridlinks">
+        <button onclick="show('levels')">20 Study Levels</button>
+        <button onclick="show('flashcards')">Flashcards</button>
+        <button onclick="show('reports')">Progress & Reports</button>
+        <button onclick="show('missions')">Missions & Badges</button>
+        <button onclick="show('shop')">Reward Shop</button>
+        <button onclick="show('penalties')">Penalty Box</button>
+        <button onclick="show('custom')">Custom Items & Messages</button>
+        <button onclick="show('about')">About & Backup</button>
+    </div>
+</section>
+
+<section id="levels" class="screen">
+    <div class="sectionhead">
+        <button class="back" onclick="show('home')">←</button>
+        <div>
+            <small>PROGRESSIVE TRAINING</small>
+            <h2>STUDY LEVELS</h2>
+        </div>
+    </div>
+    <p class="muted">All available source questions are distributed across 20 level groups. Replay any level at any time.</p>
+    <div id="levelList" class="catalog"></div>
+</section>
+
+<section id="study" class="screen">
+    <div class="sectionhead">
+        <button class="back" onclick="show('home')">←</button>
+        <div>
+            <small id="modeLabel">STUDY SESSION</small>
+            <h2 id="qcount">Question 1</h2>
+        </div>
+        <select id="lang" onchange="renderQuestion()">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="bi">Bilingual</option>
+        </select>
+    </div>
+
+    <div class="progress"><i id="progress"></i></div>
+
+    <article class="card">
+        <div class="tag" id="chapter"></div>
+        <h2 id="question"></h2>
+        <small id="sourceCitation" class="source-citation"></small>
+        <div id="options" class="options"></div>
+        <div id="feedback"></div>
+        <button id="next" class="primary hidden" onclick="nextQuestion()">NEXT QUESTION →</button>
+    </article>
+</section>
+
+<section id="shop" class="screen">
+    <div class="sectionhead">
+        <button class="back" onclick="show('home')">←</button>
+        <div>
+            <small>SANTIAGO'S</small>
+            <h2>REWARD SHOP</h2>
+        </div>
+        <b class="balance"><span id="shopPoints">0</span> pts</b>
+    </div>
+
+    <input id="rewardSearch" placeholder="Search rewards…" oninput="renderShop()">
+    <div id="rewards" class="catalog"></div>
+    <h3>Redemption history</h3>
+    <div id="redemptionHistory"></div>
+</section>
+
+<section id="penalties" class="screen">
+    <div class="sectionhead">
+        <button class="back" onclick="show('home')">←</button>
+        <div>
+            <small>SANTIAGO'S</small>
+            <h2>PENALTY BOX</h2>
+        </div>
+    </div>
+
+    <button class="primary" onclick="drawPenalty()">RANDOM DRAW</button>
+    <div id="penaltyDraw" class="card hidden"></div>
+    <input id="penaltySearch" placeholder="Search penalties…" oninput="renderPenalties()">
+    <div id="penaltyList" class="catalog"></div>
+    <h3>Penalty history</h3>
+    <div id="penaltyHistory"></div>
+</section>
+
+<section id="flashcards" class="screen">
+    <div class="sectionhead">
+        <button class="back" onclick="show('home')">←</button>
+        <div>
+            <small>RECALL & REVIEW</small>
+            <h2>FLASHCARDS</h2>
+        </div>
+    </div>
+    <p class="muted">Cards are generated from the available question bank. Read the question, reveal the answer, then mark your confidence.</p>
+    <div id="flashcard" class="card"></div>
+</section>
+
+<section id="missions" class="screen">
+    <div class="sectionhead">
+        <button class="back" onclick="show('home')">←</button>
+        <div>
+            <small>KEEP YOUR MOMENTUM</small>
+            <h2>MISSIONS & ACHIEVEMENTS</h2>
+        </div>
+    </div>
+    <div id="missionContent" class="card"></div>
+</section>
+
+<section id="reports" class="screen">
+    <div class="sectionhead">
+        <button class="back" onclick="show('home')">←</button>
+        <div>
+            <small>YOUR PROGRESS</small>
+            <h2>STUDY REPORTS</h2>
+        </div>
+    </div>
+    <div id="reportContent" class="card"></div>
+</section>
+
+<section id="custom" class="screen">
+    <div class="sectionhead">
+        <button class="back" onclick="show('home')">←</button>
+        <div>
+            <small>LOCAL ONLY</small>
+            <h2>DAVID'S CUSTOM ITEMS</h2>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Add a custom reward</h3>
+        <input id="crname" placeholder="Reward name">
+        <input id="crdesc" placeholder="Description">
+        <input id="crprice" type="number" min="1" placeholder="Point price">
+        <button class="primary" onclick="addCustom('reward')">ADD REWARD</button>
+
+        <hr>
+
+        <h3>Add a custom penalty</h3>
+        <input id="cpname" placeholder="Penalty name">
+        <input id="cpdesc" placeholder="Description">
+        <button class="primary" onclick="addCustom('penalty')">ADD PENALTY</button>
+
+        <div id="customList"></div>
+
+        <hr>
+
+        <h3>Dani's messages</h3>
+        <p class="muted">Original messages from Dani are protected. David can add, edit, or delete his own messages.</p>
+        <input id="cmtext" placeholder="Add your own motivational message">
+        <button class="primary" onclick="addCustomMessage()">ADD MESSAGE</button>
+        <div id="customMessages"></div>
+    </div>
+</section>
+
+<section id="about" class="screen">
+    <div class="sectionhead">
+        <button class="back" onclick="show('home')">←</button>
+        <h2>ABOUT & BACKUP</h2>
+    </div>
+
+    <div class="card">
+        <h3>THIS APP WAS MADE FOR DAVID SANTIAGO</h3>
+
+        <p>I made this especially for you.</p>
+
+        <p>
+            I know how much you juggle between work and studying, and I know how difficult it can be to find the time to sit down, open your laptop, and go through all your study materials.
+        </p>
+
+        <p>
+            So I wanted to create something that would make studying a little easier for you. Something you could access on your phone, whether you're taking a break at work, waiting for something, or simply away from home.
+        </p>
+
+        <p>
+            I want you to have every opportunity to learn, improve, and achieve what you've been working so hard for.
+        </p>
+
+        <p>
+            I believe in you. I want to see you succeed, and I'm looking forward to the day I get to see that beautiful smile and hear the good news.
+        </p>
+
+        <p>
+            Until then, consider this little game my way of cheering you on, one question at a time.
+        </p>
+
+        <p>Te quiero. ❤️</p>
+
+        <p>
+            With love,<br>
+            Dani, your Linda.
+        </p>
+
+        <p>© 2026 Danica Mea Ramirez. All Rights Reserved.</p>
+
+        <hr>
+
+        <button class="primary" onclick="backup()">EXPORT BACKUP</button>
+
+        <label class="upload">
+            RESTORE BACKUP
+            <input type="file" accept="application/json" onchange="restore(event)">
+        </label>
+
+        <p class="muted">
+            Progress is stored on this device. Clearing site data or uninstalling may erase it. Export backups regularly. This app is a study aid, not an official certification exam.
+        </p>
+
+        <button onclick="showSignature()">Read Dani's message</button>
+    </div>
+</section>
+
+</main>
+
+<nav class="bottom">
+    <button onclick="show('home')">⌂<small>Home</small></button>
+    <button onclick="chooseMode()">✦<small>Study</small></button>
+    <button onclick="show('levels')">▦<small>Levels</small></button>
+    <button onclick="show('shop')">♡<small>Rewards</small></button>
+    <button onclick="show('penalties')">⚡<small>Penalties</small></button>
+    <button onclick="show('about')">ⓘ<small>More</small></button>
+</nav>
+
+<div id="surprise" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="letterTitle">
+    <div class="modalbox letter-modal">
+        <div class="letter-kicker">A LITTLE NOTE FROM DANI</div>
+        <h2 id="letterTitle">A letter for you</h2>
+        <p class="letter-prompt">Tap the buñuelo to crack it open!</p>
+
+        <button class="letter-scene bunuelo-scene" id="letterButton" type="button" onclick="revealSurprise()" aria-label="Tap the Colombian buñuelo to crack it open and reveal your letter">
+            <span class="bunuelo-wrap">
+
+                <span class="bunuelo-half bunuelo-left">
+                    <svg viewBox="0 0 180 130" role="img" aria-label="Golden Colombian buñuelo">
+                        <defs>
+                            <radialGradient id="fried" cx="35%" cy="25%">
+                                <stop offset="0" stop-color="#ffe5a0"/>
+                                <stop offset=".48" stop-color="#d99537"/>
+                                <stop offset="1" stop-color="#8e4a19"/>
+                            </radialGradient>
+                        </defs>
+
+                        <path d="M90 8 C116 2 143 19 154 43 C173 69 155 105 128 116 C104 131 65 122 42 111 C13 98 12 62 27 37 C41 13 65 8 90 8Z" fill="url(#fried)" stroke="#f4c477" stroke-width="4"/>
+                        <path d="M44 36 Q65 17 85 29 M119 31 Q140 44 140 62 M42 83 Q60 103 81 101" fill="none" stroke="#ffe6a6" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+                        <circle cx="63" cy="57" r="5" fill="#8c4a1e" opacity=".35"/>
+                        <circle cx="111" cy="78" r="7" fill="#8c4a1e" opacity=".3"/>
+                    </svg>
+                </span>
+
+                <span class="bunuelo-half bunuelo-right">
+                    <svg viewBox="0 0 180 130" aria-hidden="true">
+                        <defs>
+                            <radialGradient id="fried2" cx="35%" cy="25%">
+                                <stop offset="0" stop-color="#ffe5a0"/>
+                                <stop offset=".48" stop-color="#d99537"/>
+                                <stop offset="1" stop-color="#8e4a19"/>
+                            </radialGradient>
+                        </defs>
+
+                        <path d="M90 8 C116 2 143 19 154 43 C173 69 155 105 128 116 C104 131 65 122 42 111 C13 98 12 62 27 37 C41 13 65 8 90 8Z" fill="url(#fried2)" stroke="#f4c477" stroke-width="4"/>
+                        <path d="M44 36 Q65 17 85 29 M119 31 Q140 44 140 62 M42 83 Q60 103 81 101" fill="none" stroke="#ffe6a6" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+                    </svg>
+                </span>
+
+                <span class="bunuelo-crack"></span>
+            </span>
+        </button>
+
+        <article class="vintage-letter" id="vintageLetter" aria-live="polite">
+            <div class="letter-rule">✦ &nbsp; WITH LOVE, FROM DANI &nbsp; ✦</div>
+            <div id="surpriseText" class="surpriseText"></div>
+            <div class="letter-signoff">Yours, Dani ♡</div>
+        </article>
+
+        <button class="primary letter-continue" onclick="closeSurprise()">CONTINUE</button>
+    </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
