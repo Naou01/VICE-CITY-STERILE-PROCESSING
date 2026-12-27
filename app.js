@@ -52,31 +52,29 @@ function renderReports(){let total=state.answered,acc=total?Math.round(state.cor
 
 /* RANDOM MOTIVATIONAL SIGNATURE LETTER */
 function showSignature(){
- const signaturePool=[
-  ...(MSG.signature?[MSG.signature]:[]),
-  ...(Array.isArray(MSG.signatureMessages)?MSG.signatureMessages:[])
- ].filter(m=>typeof m==='string'&&m.trim());
+    const original = MSG.signature || 
+        "You don't have to figure everything out today. Just show up, learn something, and try again tomorrow.";
 
- if(!signaturePool.length){
-  lastSurprise=MSG.signature||"You don't have to figure everything out today. Just show up, learn something, and try again tomorrow.";
- }else{
-  let pick=Math.floor(Math.random()*signaturePool.length);
-  const previous=Number(state.signatureShown);
+    const additional = Array.isArray(MSG.signatureMessages)
+        ? MSG.signatureMessages.filter(m => typeof m === 'string' && m.trim())
+        : [];
 
-  // Avoid showing the same signature twice in a row.
-  if(signaturePool.length>1&&pick===previous){
-   pick=(pick+1)%signaturePool.length;
-  }
+    const signaturePool = [original, ...additional];
 
-  state.signatureShown=pick;
-  save();
-  lastSurprise=signaturePool[pick];
- }
+    let previous = sessionStorage.getItem('lastSignatureIndex');
+    let available = signaturePool.map((_, i) => i);
 
- openSurprise();
+    if (available.length > 1 && previous !== null) {
+        available = available.filter(i => i !== Number(previous));
+    }
+
+    const selectedIndex = available[Math.floor(Math.random() * available.length)];
+
+    sessionStorage.setItem('lastSignatureIndex', selectedIndex);
+
+    lastSurprise = signaturePool[selectedIndex];
+
+    $('surpriseText').textContent = lastSurprise;
+
+    openSurprise();
 }
-
-function backup(){let blob=new Blob([JSON.stringify({version:1,state},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vice-city-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result),s=x.state||x;if(!s||typeof s!=='object'||!Array.isArray(s.history)||!Array.isArray(s.customRewards)||!Array.isArray(s.penaltyHistory))throw Error();state={...state,...s};save();alert('Backup restored. Original bundled questions and catalogs remain unchanged.')}catch{alert('This backup file is invalid. Existing data was not changed.')}};r.readAsText(f)}
-function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-init();
