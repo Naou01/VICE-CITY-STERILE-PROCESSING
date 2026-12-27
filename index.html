@@ -13,7 +13,6 @@
 <link rel="stylesheet" href="style.css">
 <title>VICE CITY: STERILE PROCESSING</title>
 </head>
-
 <body>
 <header class="top">
     <div class="brand">VICE CITY <span>STERILE PROCESSING</span></div>
@@ -26,7 +25,6 @@
     <div class="welcome">
         <h1>STUDY SMART. LEVEL UP.</h1>
         <p>David, your Sterile Processing mission starts here.</p>
-
         <div class="stats">
             <div><b id="rank">ROOKIE</b><small>RANK</small></div>
             <div><b id="xp">0</b><small>XP</small></div>
@@ -37,11 +35,9 @@
 
         <button class="primary" onclick="chooseMode()">START STUDY SESSION</button>
     </div>
-
     <div class="notice">
         <b>Question bank:</b> This edition combines 256 available questions from the two supplied study PDFs. The bank includes multiple-choice, identification, and true/false items. Questions are organized across 20 progressive level groups without fabricated filler.
     </div>
-
     <div class="gridlinks">
         <button onclick="show('levels')">20 Study Levels</button>
         <button onclick="show('flashcards')">Flashcards</button>
@@ -79,7 +75,6 @@
             <option value="bi">Bilingual</option>
         </select>
     </div>
-
     <div class="progress"><i id="progress"></i></div>
 
     <article class="card">
@@ -101,7 +96,6 @@
         </div>
         <b class="balance"><span id="shopPoints">0</span> pts</b>
     </div>
-
     <input id="rewardSearch" placeholder="Search rewards…" oninput="renderShop()">
     <div id="rewards" class="catalog"></div>
     <h3>Redemption history</h3>
@@ -116,7 +110,6 @@
             <h2>PENALTY BOX</h2>
         </div>
     </div>
-
     <button class="primary" onclick="drawPenalty()">RANDOM DRAW</button>
     <div id="penaltyDraw" class="card hidden"></div>
     <input id="penaltySearch" placeholder="Search penalties…" oninput="renderPenalties()">
@@ -167,7 +160,6 @@
             <h2>DAVID'S CUSTOM ITEMS</h2>
         </div>
     </div>
-
     <div class="card">
         <h3>Add a custom reward</h3>
         <input id="crname" placeholder="Reward name">
@@ -176,7 +168,6 @@
         <button class="primary" onclick="addCustom('reward')">ADD REWARD</button>
 
         <hr>
-
         <h3>Add a custom penalty</h3>
         <input id="cpname" placeholder="Penalty name">
         <input id="cpdesc" placeholder="Description">
@@ -185,7 +176,6 @@
         <div id="customList"></div>
 
         <hr>
-
         <h3>Dani's messages</h3>
         <p class="muted">Original messages from Dani are protected. David can add, edit, or delete his own messages.</p>
         <input id="cmtext" placeholder="Add your own motivational message">
@@ -204,7 +194,6 @@
         <h3>THIS APP WAS MADE FOR DAVID SANTIAGO</h3>
 
         <p>I made this especially for you.</p>
-
         <p>
             I know how much you juggle between work and studying, and I know how difficult it can be to find the time to sit down, open your laptop, and go through all your study materials.
         </p>
@@ -212,7 +201,6 @@
         <p>
             So I wanted to create something that would make studying a little easier for you. Something you could access on your phone, whether you're taking a break at work, waiting for something, or simply away from home.
         </p>
-
         <p>
             I want you to have every opportunity to learn, improve, and achieve what you've been working so hard for.
         </p>
@@ -226,7 +214,6 @@
         </p>
 
         <p>Te quiero. ❤️</p>
-
         <p>
             With love,<br>
             Dani, your Linda.
@@ -242,7 +229,6 @@
             RESTORE BACKUP
             <input type="file" accept="application/json" onchange="restore(event)">
         </label>
-
         <p class="muted">
             Progress is stored on this device. Clearing site data or uninstalling may erase it. Export backups regularly. This app is a study aid, not an official certification exam.
         </p>
@@ -270,7 +256,6 @@
 
         <button class="letter-scene bunuelo-scene" id="letterButton" type="button" onclick="revealSurprise()" aria-label="Tap the Colombian buñuelo to crack it open and reveal your letter">
             <span class="bunuelo-wrap">
-
                 <span class="bunuelo-half bunuelo-left">
                     <svg viewBox="0 0 180 130" role="img" aria-label="Golden Colombian buñuelo">
                         <defs>
@@ -280,14 +265,12 @@
                                 <stop offset="1" stop-color="#8e4a19"/>
                             </radialGradient>
                         </defs>
-
                         <path d="M90 8 C116 2 143 19 154 43 C173 69 155 105 128 116 C104 131 65 122 42 111 C13 98 12 62 27 37 C41 13 65 8 90 8Z" fill="url(#fried)" stroke="#f4c477" stroke-width="4"/>
                         <path d="M44 36 Q65 17 85 29 M119 31 Q140 44 140 62 M42 83 Q60 103 81 101" fill="none" stroke="#ffe6a6" stroke-width="5" stroke-linecap="round" opacity=".55"/>
                         <circle cx="63" cy="57" r="5" fill="#8c4a1e" opacity=".35"/>
                         <circle cx="111" cy="78" r="7" fill="#8c4a1e" opacity=".3"/>
                     </svg>
                 </span>
-
                 <span class="bunuelo-half bunuelo-right">
                     <svg viewBox="0 0 180 130" aria-hidden="true">
                         <defs>
@@ -297,12 +280,10 @@
                                 <stop offset="1" stop-color="#8e4a19"/>
                             </radialGradient>
                         </defs>
-
                         <path d="M90 8 C116 2 143 19 154 43 C173 69 155 105 128 116 C104 131 65 122 42 111 C13 98 12 62 27 37 C41 13 65 8 90 8Z" fill="url(#fried2)" stroke="#f4c477" stroke-width="4"/>
                         <path d="M44 36 Q65 17 85 29 M119 31 Q140 44 140 62 M42 83 Q60 103 81 101" fill="none" stroke="#ffe6a6" stroke-width="5" stroke-linecap="round" opacity=".55"/>
                     </svg>
                 </span>
-
                 <span class="bunuelo-crack"></span>
             </span>
         </button>
@@ -317,6 +298,6 @@
     </div>
 </div>
 
- <script src="app.js?v=17"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
