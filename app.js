@@ -52,29 +52,30 @@ function renderReports(){let total=state.answered,acc=total?Math.round(state.cor
 
 /* RANDOM MOTIVATIONAL SIGNATURE LETTER */
 function showSignature(){
-    const original = MSG.signature || 
-        "You don't have to figure everything out today. Just show up, learn something, and try again tomorrow.";
-
-    const additional = Array.isArray(MSG.signatureMessages)
-        ? MSG.signatureMessages.filter(m => typeof m === 'string' && m.trim())
+    const signaturePool = Array.isArray(MSG.signatures)
+        ? MSG.signatures.filter(m => typeof m === 'string' && m.trim())
         : [];
 
-    const signaturePool = [original, ...additional];
+    if (!signaturePool.length) {
+        alert('No signature messages found. Please check messages.json.');
+        return;
+    }
 
     let previous = sessionStorage.getItem('lastSignatureIndex');
+
     let available = signaturePool.map((_, i) => i);
 
     if (available.length > 1 && previous !== null) {
         available = available.filter(i => i !== Number(previous));
     }
 
-    const selectedIndex = available[Math.floor(Math.random() * available.length)];
+    const selectedIndex = available[
+        Math.floor(Math.random() * available.length)
+    ];
 
     sessionStorage.setItem('lastSignatureIndex', selectedIndex);
 
     lastSurprise = signaturePool[selectedIndex];
-
-    $('surpriseText').textContent = lastSurprise;
 
     openSurprise();
 }
